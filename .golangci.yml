@@ -1,0 +1,35 @@
+version: "2"
+
+linters:
+  settings:
+    depguard:
+      rules:
+        main:
+          allow:
+            - $gostd
+            - github.com/saromanov/simdantic
+            - github.com/ebitengine/purego
+    dupl:
+      threshold: 250
+    revive:
+      rules:
+        - name: package-comments
+          disabled: true
+        - name: exported
+          disabled: true
+  exclusions:
+    rules:
+      - linters:
+          - gosec
+        path: _test\.go
+        text: G404
+      - linters:
+          - gosec
+        path: native/native\.go
+        text: G103
+      - linters:
+          - gochecknoglobals
+        path: native/native\.go
+      - linters:
+          - gochecknoglobals
+        path: _test\.go
